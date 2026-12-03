@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.tasktmp/
+.build-tmp/
+tmp*/
+.env
+.streamlit/secrets.toml
+.dataforge/
+.DS_Store
+data/
+
