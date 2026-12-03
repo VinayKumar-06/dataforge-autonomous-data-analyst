@@ -1,0 +1,32 @@
+order_id,order_date,region,category,product,units,unit_price,discount_pct,sales_channel,customer_rating
+DF-1001,2025-01-05,North,Accessories,Wireless Mouse,18,24.99,0.05,Online,4.6
+DF-1002,2025-01-08,South,Audio,Studio Headphones,7,129.00,0.00,Partner,4.8
+DF-1003,2025-01-12,West,Accessories,USB-C Hub,13,49.50,0.10,Online,4.2
+DF-1004,2025-01-16,East,Office,Desk Lamp,9,38.00,0.00,Retail,4.4
+DF-1005,2025-01-22,North,Audio,Bluetooth Speaker,11,79.00,0.05,Online,4.5
+DF-1006,2025-02-02,South,Office,Ergonomic Chair,3,249.00,0.08,Partner,4.7
+DF-1007,2025-02-06,West,Accessories,Webcam,14,69.00,0.00,Retail,4.1
+DF-1008,2025-02-11,East,Audio,Studio Headphones,5,129.00,0.12,Online,4.9
+DF-1009,2025-02-15,North,Office,Desk Lamp,12,38.00,0.05,Partner,4.3
+DF-1010,2025-02-24,South,Accessories,Wireless Mouse,21,24.99,0.00,Online,4.0
+DF-1011,2025-03-03,West,Office,Ergonomic Chair,4,249.00,0.10,Retail,4.8
+DF-1012,2025-03-07,East,Accessories,USB-C Hub,17,49.50,0.05,Online,4.4
+DF-1013,2025-03-13,North,Audio,Bluetooth Speaker,8,79.00,0.00,Partner,4.6
+DF-1014,2025-03-18,South,Accessories,Webcam,10,69.00,0.08,Online,4.2
+DF-1015,2025-03-25,West,Office,Desk Lamp,15,38.00,0.00,Retail,4.3
+DF-1016,2025-04-04,East,Audio,Studio Headphones,6,129.00,0.05,Partner,4.7
+DF-1017,2025-04-09,North,Accessories,USB-C Hub,19,49.50,0.00,Online,4.5
+DF-1018,2025-04-14,South,Office,Ergonomic Chair,2,249.00,0.00,Retail,4.9
+DF-1019,2025-04-20,West,Audio,Bluetooth Speaker,13,79.00,0.10,Online,4.1
+DF-1020,2025-04-26,East,Accessories,Wireless Mouse,16,24.99,0.05,Partner,4.0
+DF-1021,2025-05-02,North,Office,Desk Lamp,11,38.00,0.00,Online,4.6
+DF-1022,2025-05-07,South,Audio,Studio Headphones,4,129.00,0.08,Partner,4.8
+DF-1023,2025-05-13,West,Accessories,Webcam,18,69.00,0.05,Retail,4.3
+DF-1024,2025-05-19,East,Office,Ergonomic Chair,5,249.00,0.12,Online,4.7
+DF-1025,2025-06-01,North,Audio,Bluetooth Speaker,9,79.00,0.00,Retail,4.2
+DF-1026,2025-06-06,South,Accessories,USB-C Hub,12,49.50,0.10,Online,4.4
+DF-1027,2025-06-12,West,Office,Desk Lamp,8,38.00,0.00,Partner,4.1
+DF-1028,2025-06-18,East,Accessories,Wireless Mouse,23,24.99,0.05,Online,4.5
+DF-1029,2025-06-24,North,Office,Ergonomic Chair,3,249.00,0.00,Retail,4.9
+DF-1030,2025-06-29,South,Audio,Bluetooth Speaker,10,79.00,0.08,Partner,4.3
+
