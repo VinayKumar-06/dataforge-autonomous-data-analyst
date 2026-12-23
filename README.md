@@ -1,8 +1,24 @@
 # DataForge
 
-**An autonomous data analyst workbench for exploring datasets with natural language, read-only SQL, and interactive charts.**
+Explore a CSV or SQLite database before connecting an AI provider. Profile your data locally, then inspect the read-only SQL behind a chart or answer.
 
-DataForge is a local-first Python application built with Streamlit, DuckDB, Pandas, Plotly, and provider SDKs. Upload a CSV or SQLite database, inspect its profile, ask questions in plain English, and see the SQL and tool results behind the analysis.
+[![Python 3.10+](https://img.shields.io/badge/Python_3.10%2B-0d9488?style=flat-square)](#requirements) [![Streamlit](https://img.shields.io/badge/Streamlit-1e293b?style=flat-square)](https://github.com/VinayKumar-06/dataforge-autonomous-data-analyst) [![MIT license](https://img.shields.io/badge/license-MIT-166534?style=flat-square)](LICENSE)
+
+![CSV or SQLite to DuckDB profile to Charts and tables](docs/workflow.svg)
+
+### Check the sample without an API key
+
+1. [Install DataForge](#installation), then run `streamlit run app.py`.
+2. Upload [sample_sales.csv](examples/sample_sales.csv) and open **Table Explorer**.
+3. Search for `North`. The 30-row sample should narrow to 8 orders. Clear the filter before checking totals.
+
+| Question | Expected result |
+| --- | ---: |
+| How many orders are there? | 30 |
+| How many units were sold across all regions? | 326 |
+
+> [!IMPORTANT]
+> Profiling works without a model. Chat can send your question, schema, sample rows and SQL results to your chosen provider. Review [the privacy policy](PRIVACY.md) first.
 
 ## Highlights
 
@@ -28,14 +44,20 @@ The following reference images are **illustrative UI mockups** made from the pro
 
 - Python 3.10 or newer
 - pip
-- An API key for the cloud provider you choose, or a running local model server
+- Optional for chat only — a cloud API key or a local model server
 
 ## Installation
+
+Clone the repository once, then follow the commands for your system from the parent directory.
+
+```sh
+git clone https://github.com/VinayKumar-06/dataforge-autonomous-data-analyst.git
+```
 
 ### Windows PowerShell
 
 ```powershell
-cd DataForge
+cd dataforge-autonomous-data-analyst
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -47,7 +69,7 @@ If PowerShell blocks environment activation, run the commands using `.venv\Scrip
 ### macOS or Linux
 
 ```bash
-cd DataForge
+cd dataforge-autonomous-data-analyst
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -155,7 +177,8 @@ DataForge/
 
 DataForge is distributed under the [MIT License](LICENSE). It permits use, modification, and redistribution subject to the license notice and warranty disclaimer. Provider SDKs and model services have their own terms.
 
-## Portfolio description
 
-**DataForge is a Python data analyst workbench that turns natural-language questions into inspectable read-only SQL and interactive charts. It supports OpenAI, Gemini, Claude, DeepSeek, and local OpenAI-compatible models, with automated profiling, searchable exploration, execution logs, a privacy policy, and an optional encrypted API-key vault.**
 
+## Get involved
+
+[Contributing](CONTRIBUTING.md) · [Report sensitive issues](SECURITY.md) · [Open issues](https://github.com/VinayKumar-06/dataforge-autonomous-data-analyst/issues)
