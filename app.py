@@ -96,19 +96,29 @@ def cleanup_connection() -> None:
 
 def load_dataset(uploaded_file: Any) -> None:
     signature = (uploaded_file.name, uploaded_file.size, getattr(uploaded_file, "file_id", None))
-    if signature == st.session_state.upload_signature:
+    if signature == st.session_state.upload_signature and st.session_state.conn is not None:
         return
     cleanup_connection()
+    st.session_state.upload_signature = None
+    st.session_state.dataset = None
+    st.session_state.tables = []
+    st.session_state.active_table = None
+    st.session_state.source_path = None
     st.session_state.messages = []
     st.session_state.exec_logs = []
     suffix = Path(uploaded_file.name).suffix.lower()
     tmp = tempfile.TemporaryDirectory(prefix="dataforge_")
     path = Path(tmp.name) / Path(uploaded_file.name).name
-    path.write_bytes(uploaded_file.getvalue())
+    conn = None
     try:
+        path.write_bytes(uploaded_file.getvalue())
         conn = duckdb.connect(database=":memory:")
         if suffix == ".csv":
-            conn.execute("CREATE VIEW \"uploaded_data\" AS SELECT * FROM read_csv_auto(?, header=true, sample_size=-1)", [str(path)])
+            # Load eagerly so reads no longer require file access once it is disabled.
+            conn.execute(
+                "CREATE TABLE uploaded_data AS SELECT * FROM read_csv_auto(?, header=true, sample_size=-1)",
+                [str(path)],
+            )
             tables = ["uploaded_data"]
         elif suffix in {".db", ".sqlite", ".sqlite3"}:
             # Verify the file opens read-only before attaching it to DuckDB.
@@ -134,6 +144,8 @@ def load_dataset(uploaded_file: Any) -> None:
         st.session_state.temp_dir = tmp
         st.session_state.source_path = str(path)
     except Exception:
+        if conn is not None:
+            conn.close()
         tmp.cleanup()
         raise
 
